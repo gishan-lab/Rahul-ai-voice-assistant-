@@ -23,7 +23,7 @@ class ExampleRobolectricTest {
         assertEquals(AssistantLanguage.BENGALI, settings.preferredLanguage)
         assertEquals(PersonalityMode.NATURAL, settings.personalityMode)
         assertTrue(settings.continuousVoiceMode)
-        assertEquals("Nova (Warm)", settings.voiceName)
+        assertEquals("Aoede (Warm Human)", settings.voiceName)
     }
 
     @Test
