@@ -1,0 +1,90 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "RAHUL AI Firestore Blueprint",
+  "description": "Cloud data schema for RAHUL AI user profiles, synced preferences, conversations, messages, memories, and reminders. API keys are intentionally excluded and stored strictly on-device.",
+  "collections": {
+    "/users/{userId}": {
+      "description": "Authenticated user profile and non-secret assistant preferences.",
+      "type": "object",
+      "required": ["userId", "createdAt", "updatedAt"],
+      "additionalProperties": false,
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 254 },
+        "photoUrl": { "type": "string", "maxLength": 1000 },
+        "preferredLanguage": { "type": "string", "enum": ["auto", "en", "bn", "hi"] },
+        "personalityMode": { "type": "string", "maxLength": 40 },
+        "cosmicTheme": { "type": "string", "maxLength": 40 },
+        "voiceName": { "type": "string", "maxLength": 80 },
+        "speechRate": { "type": "number", "minimum": 0.5, "maximum": 2.0 },
+        "speechPitch": { "type": "number", "minimum": 0.5, "maximum": 2.0 },
+        "useNeuralVoice": { "type": "boolean" },
+        "continuousVoiceMode": { "type": "boolean" },
+        "proactiveAutoTalkEnabled": { "type": "boolean" },
+        "proactiveIntervalSeconds": { "type": "integer", "minimum": 20, "maximum": 300 },
+        "autonomousPhoneActionsEnabled": { "type": "boolean" },
+        "isAutoVoiceEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "/users/{userId}/conversations/{conversationId}": {
+      "description": "Per-user AI conversation threads.",
+      "type": "object",
+      "required": ["userId", "title", "languageCode", "createdAt", "updatedAt"],
+      "additionalProperties": false,
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "languageCode": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "/users/{userId}/conversations/{conversationId}/messages/{messageId}": {
+      "description": "Append-only chat messages belonging to a user conversation.",
+      "type": "object",
+      "required": ["userId", "conversationId", "role", "content", "isWebSearchUsed", "createdAt"],
+      "additionalProperties": false,
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "conversationId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "role": { "type": "string", "enum": ["user", "assistant", "error"] },
+        "content": { "type": "string", "minLength": 1, "maxLength": 30000 },
+        "isWebSearchUsed": { "type": "boolean" },
+        "citations": { "type": "string", "maxLength": 10000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "description": "Long-term personal memories saved by the user or RAHUL AI.",
+      "type": "object",
+      "required": ["userId", "title", "content", "category", "createdAt", "updatedAt"],
+      "additionalProperties": false,
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "content": { "type": "string", "minLength": 1, "maxLength": 5000 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "/users/{userId}/reminders/{reminderId}": {
+      "description": "User reminders synced across devices.",
+      "type": "object",
+      "required": ["userId", "title", "timeLabel", "description", "isCompleted", "createdAt", "updatedAt"],
+      "additionalProperties": false,
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "timeLabel": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "isCompleted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      }
+    }
+  }
+}
