@@ -11,7 +11,6 @@ import androidx.credentials.GetCredentialRequest
 import androidx.credentials.GetCredentialResponse
 import androidx.credentials.exceptions.GetCredentialCancellationException
 import androidx.credentials.exceptions.NoCredentialException
-import com.example.R
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
@@ -44,11 +43,21 @@ sealed interface SignInResult {
 
 object AuthHelper {
 
+    @Suppress("DiscouragedApi")
+    private fun getWebClientId(context: Context): String {
+        val resId = context.resources.getIdentifier(
+            "default_web_client_id",
+            "string",
+            context.packageName
+        )
+        return if (resId != 0) context.getString(resId) else ""
+    }
+
     suspend fun attemptAutoSignIn(context: Context): SignInResult {
         val activity = context.findActivity() ?: return SignInResult.NoCredential
-        val serverClientId = context.getString(R.string.default_web_client_id)
+        val serverClientId = getWebClientId(context)
         if (serverClientId.isBlank()) {
-            return SignInResult.Error("Missing Web OAuth client configuration.")
+            return SignInResult.Error("Missing Web OAuth client configuration (google-services.json).")
         }
 
         return try {
@@ -82,9 +91,9 @@ object AuthHelper {
     suspend fun signInWithGoogle(context: Context): SignInResult {
         val activity = context.findActivity()
             ?: return SignInResult.Error("Unable to open sign-in screen from current context.")
-        val serverClientId = context.getString(R.string.default_web_client_id)
+        val serverClientId = getWebClientId(context)
         if (serverClientId.isBlank()) {
-            return SignInResult.Error("Missing Web OAuth client configuration.")
+            return SignInResult.Error("Missing Web OAuth client configuration (google-services.json).")
         }
 
         return try {
