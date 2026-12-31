@@ -62,6 +62,14 @@ jobs:
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
+              - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Show Debug SHA Fingerprint
+        run: ./gradlew :app:signingReport
+
+      - name: Run unit tests
+        run: ./gradlew :app:testDebugUnitTest
 
       - name: Run unit tests
         run: ./gradlew :app:testDebugUnitTest
